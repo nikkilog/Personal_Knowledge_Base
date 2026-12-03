@@ -17,6 +17,10 @@ A new PKB task may not have access to the earlier Chat window, Project, or Codex
 
 A Source Package is a transport format, not independent evidence.
 
+## Repository-state Handoff
+
+`EXPECTED_DIRTY_FILES` may be `NONE`, an explicit list of known paths, or `NEEDS_CONFIRMATION`. `NEEDS_CONFIRMATION` means the handoff author did not inspect or cannot know the local worktree. The local executor must inspect the actual Git status and may continue read-only routing, deduplication, and source review. Existing changes must be preserved. An unexplained or overlapping change stops only the write that cannot be safely isolated unless repository identity, source integrity, or privacy is uncertain.
+
 ## `CHAT_WINDOW_REVIEW`
 
 This is the default mode for the PKB Bridge Prompt and can be used after **any Chat window**.
@@ -49,6 +53,12 @@ This mode must not require:
 - source-project branch, commit, Hash, or clean-worktree evidence.
 
 If the Bridge Prompt finds no eligible durable candidate, it must output `NO_PKB_ACTION_REQUIRED` and must not create a package.
+
+## External Prompt Library Alignment Item
+
+The central Bridge Prompt is maintained outside this PKB repository and requires a separate owner update. The first conflict is between the candidate block `ACTION` field, which uses wording such as `MERGE_WITH_EXISTING`, and the deduplication or execution action list, which uses the Skill vocabulary `MERGE_INTO_EXISTING_ENTRY`, `UPDATE_EXISTING`, and `CREATE_NEW_ENTRY`. The second conflict is between the Bridge no-candidate branch, which uses `NO_PKB_ACTION_REQUIRED`, and the output or result section, which also presents the post-routing Skill result `ALREADY_IN_DESIRED_STATE` as a no-candidate outcome.
+
+The PKB interface is authoritative here: Bridge candidates use the recommended actions defined in the Skill, a Bridge with no eligible candidate returns `NO_PKB_ACTION_REQUIRED` without creating a package, and `ALREADY_IN_DESIRED_STATE` is reserved for the Skill after repository routing and deduplication. Do not edit the external Prompt or its pointer from this Skill; report the two conflicting Bridge locations for the Prompt Library owner.
 
 ## `PROJECT_CLOSEOUT_PACKAGE`
 

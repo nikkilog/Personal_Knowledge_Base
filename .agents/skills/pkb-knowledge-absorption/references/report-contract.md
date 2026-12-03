@@ -10,7 +10,9 @@ Keep the default audit concise. Report:
 - branch;
 - HEAD;
 - Git status;
-- safe to continue: `YES` or `NO`.
+- read-only audit can continue: `YES` or `NO`;
+- safe write scope: exact files or entries, or `NONE`;
+- blocked write scope and the overlapping or unresolved change, when applicable.
 
 
 ### Authority and Evidence Summary
@@ -43,7 +45,7 @@ For each material candidate whose disposition needs explanation, include only:
 
 ### Bounded Execution Package
 
-Provide one recommended set of local files and entries when a decision is still needed. If the user already authorized a bounded direct edit, execute after the safe gate and report the actual changes. State `MIRROR_SYNC_MODE` separately; mirror synchronization is never implied by file-edit approval.
+Provide one recommended set of local files and entries when a decision is still needed. If the user already authorized a bounded direct edit, execute after confirming that those files and entries can be safely isolated, then report the actual changes. State `MIRROR_SYNC_MODE` separately; mirror synchronization is never implied by file-edit approval.
 
 ### No-action Items
 
@@ -62,7 +64,7 @@ Expand into detailed evidence tables only when a deletion, major compression, cr
 
 ## Final Report
 
-For routine work, report concisely: actual source and scope, changed files and important movement or correction, validation performed and its limits, unresolved items, branch/HEAD/worktree, and whether stage, commit, push, or mirror sync happened. Distinguish audit, edited, validated, committed, and mirrored states. Show a candidate and destination table only when it helps explain a disputed move, major compression, or incomplete decision.
+For routine work, report concisely: the result, actual source and scope, changed files and important movement or correction, key validation and its limits, actual blockers, branch/HEAD/worktree, and whether stage, commit, push, or mirror sync happened. Distinguish audit, edited, validated, committed, and mirrored states. For a small change, default to the result, key validation, and any real blocker; do not expand every contract field. Show a candidate and destination table only when it helps explain a disputed move, major compression, or incomplete decision.
 
 When an external caller explicitly requires the legacy machine-readable contract, use the following fields; otherwise do not print a long list of `NONE` or `N/A` placeholders:
 

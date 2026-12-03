@@ -31,7 +31,7 @@ PKB does not replace source-project documentation, and Project Closeout is not a
 - `PACKAGE_SCHEMA_VERSION`: required for package-based modes; supported value: `1`.
 - `TARGET_REPO_PATH`: PKB repository path. If omitted, resolve from the current Git root and block if the repository is not clearly the PKB.
 - `EXPECTED_BRANCH`: expected PKB branch; default `main`.
-- `EXPECTED_DIRTY_FILES`: expected pre-existing PKB modifications; default `NONE`.
+- `EXPECTED_DIRTY_FILES`: expected pre-existing PKB modifications; default `NONE`. An explicit file list describes known changes. `NEEDS_CONFIRMATION` means the handoff does not know the local state; the local executor must inspect the actual worktree and may continue the read-only audit. It is not permission to overwrite, reset, stage, or absorb existing changes.
 - `SOURCE_MODE`:
   - `CHAT_WINDOW_REVIEW` (default)
   - `PROJECT_CLOSEOUT_PACKAGE`
@@ -114,8 +114,8 @@ Before any write:
 
 1. verify `pwd`, Git root, repository identity, branch, and HEAD;
 2. run `git status --short`;
-3. compare actual changes with `EXPECTED_DIRTY_FILES`;
-4. identify unexplained modifications, conflicts, or deletions before touching overlapping files; unrelated pre-existing changes permit read-only audit and do not justify resetting or overwriting them;
+3. compare actual changes with `EXPECTED_DIRTY_FILES`; when it is `NEEDS_CONFIRMATION`, treat the handoff state as unknown and establish the actual state locally rather than treating the package as inconsistent;
+4. identify the files and entries affected by unexplained, conflicting, or overlapping modifications before any write; preserve all existing changes, continue the read-only audit, and continue independent authorized work only where the edit can be safely isolated;
 5. read the repository's `AGENTS.md` and `PROJECT.md` before applying this Skill;
 6. confirm the working repository is the authoritative local PKB, not a downloaded mirror copy or another cloud checkout.
 
@@ -127,7 +127,7 @@ When `MIRROR_SYNC_MODE` is `SYNC_AFTER_VALIDATED_COMMIT`, also verify before syn
 - `MIRROR_REMOTE` resolves to the GitHub read-only mirror permitted by `AGENTS.md`;
 - the requested push is a normal fast-forward push and does not require force, rewrite, rebase, or destructive remote repair.
 
-Never stash, reset, restore, checkout, overwrite, force-push, or silently absorb around a failed gate.
+If an existing change cannot be safely isolated, stop only the affected write or commit and report the exact overlap. Block the whole task only when repository identity, source integrity, privacy, or all in-scope work is unsafe. Never stash, reset, restore, checkout, overwrite, force-push, or silently absorb around a failed gate.
 
 ## 5. Sources to Read
 
@@ -210,7 +210,7 @@ A candidate with incomplete evidence may be marked `NEEDS_CONFIRMATION`, `PROJEC
 Block the whole task only for a failed global gate, such as:
 
 - wrong or unsafe PKB repository;
-- unknown PKB worktree changes;
+- a PKB worktree state that prevents repository or source-integrity verification, or makes every in-scope action unsafe to isolate;
 - missing required source package;
 - unresolved privacy or authorization issue;
 - unsupported package schema;
@@ -338,7 +338,7 @@ When this Skill or its Bridge Prompt changes, verify at least:
 6. fully covered candidates create no edit or commit;
 7. mixed valid and invalid candidates are handled independently;
 8. Secret values, general-information-only content, temporary state, and project-only details are excluded;
-9. unknown PKB worktree changes block writes;
+9. `EXPECTED_DIRTY_FILES: NEEDS_CONFIRMATION` permits the read-only audit after local status inspection; unexplained or overlapping changes block only the affected writes unless they prevent repository or source-integrity verification;
 10. incorrect parameter names or unsupported schema versions block clearly;
 11. PKB guidance is never treated as sufficient evidence for an external project's current implementation contract;
 12. the audit identifies PKB sources, external-project Current sources, current-source evidence, and unresolved gaps;

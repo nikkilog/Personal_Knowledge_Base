@@ -45,7 +45,7 @@ DETAILED_AUTHORITY: Personal_Knowledge_Base/Knowledge/
 
 - 历史记录：旧摘要主张“简单、安全的本地动作优先由用户执行”。现有可查来源是中央 Operating Prompt 的 `USER_FIRST` 文字，未定位可独立核查的原始用户表述；这不能证明它普遍适用于已授权的 Codex 工作，更不能延伸为默认由用户完成 OAuth 点击。
 - 当前行动：以当前明确授权、项目规则及实际风险决定执行者；已授权且能安全完成的本地改写继续执行。只在决定会实质改变结果或风险时请求最小确认。历史主张的普遍适用范围待用户确认，在此之前不作为强制行动门。
-- 来源：`02_PROMPT_LIBRARY/01_Operating/Memory_PKB_Absorption.md` 的 `USER_FIRST`（旧主张的次级来源）；本轮可执行边界见 `Knowledge/PERSONAL_CONTEXT.md` §7 与 `Knowledge/Coding/CODEX_COLLABORATION_AND_LOGIC_PREFERENCES.md` §5.2。
+- 来源：`02_PROMPT_LIBRARY/01_Operating/Memory_PKB_Absorption.md` 的 `USER_FIRST`（旧主张的次级来源）；当前一般执行原则见 `Knowledge/PERSONAL_CONTEXT.md` §5。
 - 事实状态：`NEEDS_CONFIRMATION`（仅旧主张的普遍适用范围）。
 - 历史标注日期：`2026-08-23`；最后核对：`2026-10-25`，原始确认日期未核实。
 
